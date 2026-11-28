@@ -17,6 +17,11 @@ func NewEnv(key string) *Env {
 	return env
 }
 
+// Get reads key from the environment, like NewEnv.
+func Get(key string) *Env {
+	return NewEnv(key)
+}
+
 func (env *Env) String(def string) string {
 	if !env.exists {
 		return def
@@ -68,20 +73,14 @@ func (env *Env) Float32(def float32) float32 {
 	return def
 }
 
-type Environment struct {
-	envMap map[string]*Env
-}
+// Environment provides access to environment variables without caching them.
+type Environment struct{}
 
 func NewEnvironment() *Environment {
-	return &Environment{
-		envMap: make(map[string]*Env),
-	}
+	return &Environment{}
 }
 
+// GetEnv reads the current value of key on every call.
 func (env *Environment) GetEnv(key string) *Env {
-	if env, ok := env.envMap[key]; ok {
-		return env
-	}
-
-	return &Env{}
+	return NewEnv(key)
 }
